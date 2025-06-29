@@ -27,6 +27,7 @@ return {
 		---   avatar: String the avatar to show on the dialog box
 		--- actor: Actor the one who's speaking
 		state.actor.name.text = state.extra.actors.alice.name
+		--- Or use the global variable: default_actor_name_font
 		state.actor.name.font = {
 			src = "SomeFont.ttf",
 			size = 12.0,
@@ -51,6 +52,15 @@ return {
 			},
 		}
 
+		--- Or use the global variable: default_chunk_font
+		state.chunk.font = {
+			src = "SomeFont.ttf",
+			size = 12.0,
+			style = "Italic",
+			weight = 4,
+			color = { 250, 5, 5, 255 },
+		}
+
 		--- The chunk of text that need to be rendered now
 		state.chunk.text = "Hello "
 
@@ -70,8 +80,8 @@ return {
 	function()
 		--- Show choices, this will pause the dialog and wait for user input
 		state.choices = {
-			{ text = "It's Alice." },
-			{ text = "Does that matter?" },
+			{ text = "It's Alice.", font = default_choice_font },
+			{ text = "Does that matter?", font = default_choice_font },
 		}
 
 		state.chunk.text = "What is your name?"

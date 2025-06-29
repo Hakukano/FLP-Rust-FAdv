@@ -21,8 +21,7 @@ pub struct Font {
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct RichText {
     pub text: String,
-    /// If None, use default font
-    pub font: Option<Font>,
+    pub font: Font,
 }
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
