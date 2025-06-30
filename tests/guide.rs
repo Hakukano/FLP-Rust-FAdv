@@ -55,9 +55,9 @@ fn initialize_script() -> Script<Extras> {
 fn step_1() {
     let mut script = initialize_script();
     script.proceed().unwrap();
-    assert_eq!(script.dialog.next, 2);
     assert_eq!(script.dialog.chunk.text, "Hello ");
     assert!(!script.dialog.eop);
+    assert!(!script.is_finished().unwrap());
 }
 
 #[test]
@@ -65,7 +65,7 @@ fn step_2() {
     let mut script = initialize_script();
     script.proceed().unwrap();
     script.proceed().unwrap();
-    assert_eq!(script.dialog.next, 3);
     assert_eq!(script.dialog.chunk.text, "World");
     assert!(script.dialog.eop);
+    assert!(!script.is_finished().unwrap());
 }
