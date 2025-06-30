@@ -1,6 +1,3 @@
 {
-    "diagnostics.globals": [
-        "state",
-        "default_choice_font"
-    ]
+  "diagnostics.globals": ["defaults", "extras", "dialog", "steps"]
 }

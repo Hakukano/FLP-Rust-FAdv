@@ -12,5 +12,4 @@ mlua = { version = "0.10", features = [
   "vendored",
 ] }
 serde = { version = "1.0", features = ["derive"] }
-tap = "1.0"
 thiserror = "2.0"

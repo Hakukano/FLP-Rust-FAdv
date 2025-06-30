@@ -1,0 +1,69 @@
+use mlua::{Lua, LuaSerdeExt, Table};
+use serde::{Serialize, de::DeserializeOwned};
+
+use crate::{defaults::Defaults, dialog::Dialog, error::Result, rich_text::RichText};
+
+const STEPS_KEY: &str = "steps";
+const DEFAULTS_KEY: &str = "defaults";
+const DIALOG_KEY: &str = "dialog";
+const EXTRAS_KEY: &str = "extras";
+
+pub struct Script<Extras> {
+    pub defaults: Defaults,
+    pub dialog: Dialog,
+    pub extras: Extras,
+    pub steps: String,
+}
+
+impl<Extras> Script<Extras>
+where
+    Extras: DeserializeOwned + Serialize,
+{
+    pub fn new(defaults: Defaults, extras: Extras, steps: String) -> Self {
+        let dialog = Dialog {
+            next: 1,
+            eop: true,
+            chunk: RichText {
+                text: String::new(),
+                font: defaults.chunk_font.clone(),
+            },
+            portraits: Vec::new(),
+            actor: None,
+            choices: None,
+            chosen: None,
+        };
+        Self {
+            defaults,
+            dialog,
+            extras,
+            steps,
+        }
+    }
+
+    pub fn is_finished(&self) -> Result<bool> {
+        let lua = Lua::new();
+        lua.load(self.steps.as_str()).exec()?;
+        let total = lua.globals().get::<Table>(STEPS_KEY)?.len()? as usize;
+        Ok(self.dialog.next > total)
+    }
+
+    pub fn proceed(&mut self) -> Result<()> {
+        let lua = Lua::new();
+
+        let globals = lua.globals();
+        globals.set(DEFAULTS_KEY, lua.to_value(&self.defaults)?)?;
+        globals.set(DIALOG_KEY, lua.to_value(&self.dialog)?)?;
+        globals.set(EXTRAS_KEY, lua.to_value(&self.extras)?)?;
+
+        lua.load(format!(
+            "{}\n{}[{}]()",
+            self.steps, STEPS_KEY, self.dialog.next
+        ))
+        .exec()?;
+
+        self.dialog = lua.from_value(globals.get(DIALOG_KEY)?)?;
+        self.extras = lua.from_value(globals.get(EXTRAS_KEY)?)?;
+
+        Ok(())
+    }
+}
