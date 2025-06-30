@@ -85,7 +85,7 @@ steps = {
 	function()
 		--- Show choices, this will pause the dialog and wait for user input
 		dialog.choices = {
-			{ text = "It's Alice.", font = defaults.choice_font },
+			{ text = string.format("It's %s.", extras.actors.alice.name), font = defaults.choice_font },
 			{ text = "Does that matter?", font = defaults.choice_font },
 		}
 
@@ -96,7 +96,7 @@ steps = {
 	function()
 		--- chosen: The result of the choices
 		if dialog.chosen == 0 then
-			dialog.chunk.text = "It's Alice, nice to meet you."
+			dialog.chunk.text = string.format("It's %s, nice to meet you.", extras.actors.alice.name)
 			proceed(1)
 		else
 			dialog.chunk.text = "You don't need to know my name."

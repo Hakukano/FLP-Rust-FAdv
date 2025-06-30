@@ -69,3 +69,52 @@ fn step_2() {
     assert!(script.dialog.eop);
     assert!(!script.is_finished().unwrap());
 }
+
+#[test]
+fn step_3() {
+    let mut script = initialize_script();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    assert_eq!(script.dialog.chunk.text, "What is your name?");
+    assert!(script.dialog.eop);
+    assert!(!script.is_finished().unwrap());
+    assert_eq!(
+        script
+            .dialog
+            .choices
+            .as_ref()
+            .unwrap()
+            .first()
+            .unwrap()
+            .text,
+        "It's Alice."
+    );
+}
+
+#[test]
+fn step_4_choice_2() {
+    let mut script = initialize_script();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    script.dialog.chosen = Some(1);
+    script.proceed().unwrap();
+    assert_eq!(script.dialog.chunk.text, "You don't need to know my name.");
+    assert!(script.dialog.eop);
+    assert!(!script.is_finished().unwrap());
+}
+
+#[test]
+fn step_5_choice_2() {
+    let mut script = initialize_script();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    script.dialog.chosen = Some(1);
+    script.proceed().unwrap();
+    script.proceed().unwrap();
+    assert_eq!(script.dialog.chunk.text, "Bad.");
+    assert!(script.dialog.eop);
+    assert!(script.is_finished().unwrap());
+}
