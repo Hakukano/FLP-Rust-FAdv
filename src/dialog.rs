@@ -1,6 +1,6 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{actor::Actor, portrait::Portrait, rich_text::RichText};
+use crate::{actor::Actor, background::Background, portrait::Portrait, rich_text::RichText};
 
 /// The global state that's shared with Lua script
 #[derive(Debug, Clone, Deserialize, Serialize)]
@@ -11,6 +11,8 @@ pub struct Dialog {
     pub eop: bool,
     /// The chunk of text that need to be rendered now.
     pub chunk: RichText,
+    /// The full screen background.
+    pub background: Option<Background>,
     /// The portraits to be renders above the dialog box.
     pub portraits: Vec<Portrait>,
     /// The one who's speaking

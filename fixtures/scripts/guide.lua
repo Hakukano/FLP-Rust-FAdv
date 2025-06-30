@@ -21,6 +21,15 @@ steps = {
 		--- RichText:
 		--- 	text: String the text to be rendered
 		--- 	font: Option<String> Font
+		local _ = 0
+
+		dialog.background = {
+			Animation = {
+				src = "SomeAnimation.mp4",
+				fit_mode = "FillHeight",
+				play_mode = "Loop",
+			},
+		}
 
 		--- harper:ignore
 		--- Actor:

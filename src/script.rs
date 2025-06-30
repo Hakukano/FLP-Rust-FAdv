@@ -27,6 +27,7 @@ where
                 text: String::new(),
                 font: defaults.chunk_font.clone(),
             },
+            background: None,
             portraits: Vec::new(),
             actor: None,
             choices: None,
