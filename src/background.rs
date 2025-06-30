@@ -16,8 +16,8 @@ pub enum PlayMode {
 
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub enum Background {
-    MonoColor([u8; 4]),
-    StaticImage {
+    Color([u8; 4]),
+    Image {
         src: String,
         fit_mode: FitMode,
     },

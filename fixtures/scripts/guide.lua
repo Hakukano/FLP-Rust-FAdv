@@ -23,6 +23,16 @@ steps = {
 		--- 	font: Option<String> Font
 		local _ = 0
 
+		--- harper:ignore
+		--- Background:
+		---   Color: [u8; 4] rgba
+		---   Image:
+		---     src: String source of the image
+		---     fit_mode: [FillWidth, FillHeight, Stretch]
+		---   Animation:
+		---     src: String source of the animation
+		---     fit_mode: [FillWidth, FillHeight, Stretch]
+		---     play_mode: [Once, Loop, Pendulum]
 		dialog.background = {
 			Animation = {
 				src = "SomeAnimation.mp4",
