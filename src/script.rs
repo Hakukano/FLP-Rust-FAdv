@@ -22,13 +22,16 @@ where
     pub fn new(defaults: Defaults, extras: Extras, steps: String) -> Self {
         let dialog = Dialog {
             next: 1,
+            pause: 0,
             eop: true,
+            text_box: defaults.text_box.clone(),
+            mspc: defaults.mspc,
             chunk: RichText {
                 text: String::new(),
                 font: defaults.chunk_font.clone(),
             },
             background: None,
-            portraits: Vec::new(),
+            portraits: None,
             actor: None,
             choices: None,
             chosen: None,

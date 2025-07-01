@@ -1,7 +1,8 @@
 use std::{collections::HashMap, fs::read_to_string, path::Path};
 
 use flp_rust_fearless_adventurer::{
-    defaults::Defaults, font::Font, font_style::FontStyle, script::Script,
+    background::Background, defaults::Defaults, font::Font, font_style::FontStyle, frame::Frame,
+    script::Script, text_box::TextBox, vec2::Vec2,
 };
 use serde::{Deserialize, Serialize};
 
@@ -26,6 +27,22 @@ fn initialize_script() -> Script<Extras> {
         color: [255, 255, 255, 255],
     };
     let defaults = Defaults {
+        text_box: TextBox {
+            position: Vec2 { x: 0.0, y: 0.0 },
+            size: Vec2 { x: 500.0, y: 200.0 },
+            frame: Frame {
+                top_left: String::new(),
+                top: String::new(),
+                top_right: String::new(),
+                right: String::new(),
+                bottom_right: String::new(),
+                bottom: String::new(),
+                bottom_left: String::new(),
+                left: String::new(),
+            },
+            background: Background::Color([200, 200, 200, 100]),
+        },
+        mspc: 100,
         chunk_font: font.clone(),
         actor_name_font: font.clone(),
         choice_font: font,

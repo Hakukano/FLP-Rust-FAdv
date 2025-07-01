@@ -1,22 +1,37 @@
 use serde::{Deserialize, Serialize};
 
-use crate::{actor::Actor, background::Background, portrait::Portrait, rich_text::RichText};
+use crate::{
+    actor::Actor, background::Background, portrait::Portrait, rich_text::RichText,
+    text_box::TextBox,
+};
 
 /// The global state that's shared with Lua script
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Dialog {
     /// The next index of steps.
     pub next: usize,
-    /// End of paragraph.
+
+    /// Pause for x milliseconds.
+    pub pause: u64,
+    /// End of paragraph. Pause until user inputs.
     pub eop: bool,
+
+    /// The text box.
+    pub text_box: TextBox,
+    /// Milliseconds per character.
+    pub mspc: u64,
     /// The chunk of text that need to be rendered now.
     pub chunk: RichText,
+
     /// The full screen background.
     pub background: Option<Background>,
+
     /// The portraits to be renders above the dialog box.
-    pub portraits: Vec<Portrait>,
+    pub portraits: Option<Vec<Portrait>>,
+
     /// The one who's speaking
     pub actor: Option<Actor>,
+
     /// If not none, show the choices and wait for user inputs.
     pub choices: Option<Vec<RichText>>,
     /// The index of chosen choice.

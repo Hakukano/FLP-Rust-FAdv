@@ -6,6 +6,7 @@ local function proceed(n)
 end
 
 --- Steps of the dialog, consist with functions that take nothing and return a chunk
+--- For all available variables, see the corresponding rust file
 steps = {
 	function()
 		--- harper:ignore
@@ -64,14 +65,14 @@ steps = {
 		--- harper:ignore
 		--- portraits: the portraits to show on the dialog box
 		---   image: the image to show
-		---   offset_x: offset from the bottom
-		---   offset_y: offset from the center
+		---   position:
+		---     x
+		---     y
 		---   focused: whether the portrait is focused
 		dialog.portraits = {
 			{
 				image = extras.actors.alice.portraits.neutral,
-				offset_x = 0.0,
-				offset_y = -40.0,
+				position = { x = -0.9, y = 0.0 },
 				focused = true,
 			},
 		}
