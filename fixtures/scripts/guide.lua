@@ -42,6 +42,17 @@ steps = {
 			},
 		}
 
+		--- harper: ignore
+		--- Audio: applicable for bgm, bgs, bgv and voice
+		--- 	src: String source of the audio
+		--- 	play_mode: [Once, Loop]
+		--- 	volume_modifier: Percentage modifier
+		dialog.bgm = {
+			src = "SomeBGM.mp3",
+			play_mode = "Loop",
+			volume_modifier = 1,
+		}
+
 		--- harper:ignore
 		--- Actor:
 		---   name: RichText the name to show on the dialog box
@@ -64,14 +75,14 @@ steps = {
 
 		--- harper:ignore
 		--- portraits: the portraits to show on the dialog box
-		---   image: the image to show
+		---   src: the image to show
 		---   position:
 		---     x
 		---     y
 		---   focused: whether the portrait is focused
 		dialog.portraits = {
 			{
-				image = extras.actors.alice.portraits.neutral,
+				src = extras.actors.alice.portraits.neutral,
 				position = { x = -0.9, y = 0.0 },
 				focused = true,
 			},

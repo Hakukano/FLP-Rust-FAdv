@@ -1,6 +1,6 @@
 use std::{collections::HashMap, fs::read_to_string, path::Path};
 
-use flp_rust_fearless_adventurer::{
+use fearless_adventurer::{
     background::Background, defaults::Defaults, font::Font, font_style::FontStyle, frame::Frame,
     script::Script, text_box::TextBox, vec2::Vec2,
 };

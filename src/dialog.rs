@@ -1,7 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 use crate::{
-    actor::Actor, background::Background, portrait::Portrait, rich_text::RichText,
+    actor::Actor, audio::Audio, background::Background, portrait::Portrait, rich_text::RichText,
     text_box::TextBox,
 };
 
@@ -23,8 +23,10 @@ pub struct Dialog {
     /// The chunk of text that need to be rendered now.
     pub chunk: RichText,
 
-    /// The full screen background.
-    pub background: Option<Background>,
+    /// If not none, show the choices and wait for user inputs.
+    pub choices: Option<Vec<RichText>>,
+    /// The index of chosen choice.
+    pub chosen: Option<usize>,
 
     /// The portraits to be renders above the dialog box.
     pub portraits: Option<Vec<Portrait>>,
@@ -32,8 +34,15 @@ pub struct Dialog {
     /// The one who's speaking
     pub actor: Option<Actor>,
 
-    /// If not none, show the choices and wait for user inputs.
-    pub choices: Option<Vec<RichText>>,
-    /// The index of chosen choice.
-    pub chosen: Option<usize>,
+    /// The full screen background.
+    pub background: Option<Background>,
+
+    /// Background music
+    pub bgm: Option<Audio>,
+    /// Background sound effect
+    pub bgs: Option<Audio>,
+    /// Background voice acting
+    pub bgv: Option<Audio>,
+    /// Voice acting
+    pub voice: Option<Audio>,
 }

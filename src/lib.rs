@@ -1,4 +1,5 @@
 pub mod actor;
+pub mod audio;
 pub mod background;
 pub mod defaults;
 pub mod dialog;

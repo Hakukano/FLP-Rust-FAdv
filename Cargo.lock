@@ -87,7 +87,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "flp-rust-fearless-adventurer"
+name = "fearless-adventurer"
 version = "0.1.0"
 dependencies = [
  "mlua",

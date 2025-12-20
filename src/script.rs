@@ -30,11 +30,15 @@ where
                 text: String::new(),
                 font: defaults.chunk_font.clone(),
             },
-            background: None,
-            portraits: None,
-            actor: None,
             choices: None,
             chosen: None,
+            portraits: None,
+            actor: None,
+            background: None,
+            bgm: None,
+            bgs: None,
+            bgv: None,
+            voice: None,
         };
         Self {
             defaults,
