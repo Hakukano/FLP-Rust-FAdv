@@ -1,5 +1,5 @@
 use mlua::{Lua, LuaSerdeExt, Table};
-use serde::{Serialize, de::DeserializeOwned};
+use serde::{Deserialize, Serialize, de::DeserializeOwned};
 
 use crate::{defaults::Defaults, dialog::Dialog, error::Result, rich_text::RichText};
 
@@ -8,6 +8,7 @@ const DEFAULTS_KEY: &str = "defaults";
 const DIALOG_KEY: &str = "dialog";
 const EXTRAS_KEY: &str = "extras";
 
+#[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Script<Extras> {
     pub defaults: Defaults,
     pub dialog: Dialog,
