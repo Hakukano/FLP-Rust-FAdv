@@ -3,10 +3,14 @@ name = "fearless-adventurer"
 version = "0.1.0"
 edition = "2024"
 
+[features]
+default = ["lua54"]
+lua54 = ["mlua/lua54"]
+luau = ["mlua/luau"]
+
 [dependencies]
 mlua = { version = "0.11", features = [
   "anyhow",
-  "lua54",
   "macros",
   "serialize",
   "vendored",

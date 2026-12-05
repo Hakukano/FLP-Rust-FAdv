@@ -8,6 +8,13 @@ const DEFAULTS_KEY: &str = "defaults";
 const DIALOG_KEY: &str = "dialog";
 const EXTRAS_KEY: &str = "extras";
 
+fn new_lua() -> Result<Lua> {
+    let lua = Lua::new();
+    #[cfg(feature = "luau")]
+    lua.sandbox(true)?;
+    Ok(lua)
+}
+
 #[derive(Debug, Clone, Deserialize, Serialize)]
 pub struct Script<Extras> {
     pub defaults: Defaults,
@@ -50,14 +57,14 @@ where
     }
 
     pub fn is_finished(&self) -> Result<bool> {
-        let lua = Lua::new();
+        let lua = new_lua()?;
         lua.load(self.steps.as_str()).exec()?;
         let total = lua.globals().get::<Table>(STEPS_KEY)?.len()? as usize;
         Ok(self.dialog.next > total)
     }
 
     pub fn proceed(&mut self) -> Result<()> {
-        let lua = Lua::new();
+        let lua = new_lua()?;
 
         let globals = lua.globals();
         globals.set(DEFAULTS_KEY, lua.to_value(&self.defaults)?)?;
@@ -74,5 +81,27 @@ where
         self.extras = lua.from_value(globals.get(EXTRAS_KEY)?)?;
 
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod test {
+    use super::*;
+
+    #[test]
+    fn globals_writable() {
+        let lua = new_lua().unwrap();
+
+        lua.load("x = 1").exec().unwrap();
+
+        assert_eq!(lua.globals().get::<i32>("x").unwrap(), 1);
+    }
+
+    #[cfg(feature = "luau")]
+    #[test]
+    fn libraries_read_only() {
+        let lua = new_lua().unwrap();
+
+        assert!(lua.load("string.upper = nil").exec().is_err());
     }
 }
