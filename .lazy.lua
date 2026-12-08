@@ -4,10 +4,12 @@ local root = vim.fn.fnamemodify(debug.getinfo(1, "S").source:sub(2), ":p:h")
 return {
   {
     "AstroNvim/astrocore",
+    init = function() vim.treesitter.language.register("luau", "luaudef") end,
     ---@type AstroCoreOpts
     opts = {
       filetypes = {
         pattern = {
+          [".*%.d%.luau"] = "luaudef",
           [".*/fixtures/scripts/.*%.lua"] = "luau",
         },
       },
