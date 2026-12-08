@@ -25,6 +25,7 @@ return {
             "luau-lsp",
             "lsp",
             "--definitions=" .. root .. "/fadv.d.luau",
+            "--definitions=" .. root .. "/fixtures/extras.d.luau",
           },
           settings = {
             ["luau-lsp"] = {

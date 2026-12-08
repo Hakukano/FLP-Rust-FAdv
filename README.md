@@ -31,7 +31,7 @@ Scripts that should run on both runtimes must stay within the common subset, i.e
 
 ## Editor support
 
-[`fadv.d.luau`](fadv.d.luau) declares the `dialog`, `defaults` and `steps` globals and their types for [luau-lsp](https://github.com/JohnnyMorganz/luau-lsp), which gives completion, hover and warnings for misspelled fields in scripts. Scripts don't need type annotations, so this works for the `lua54` runtime too as long as the scripts stay within the common subset.
+[`fadv.d.luau`](fadv.d.luau) declares the `dialog` and `defaults` globals and their types for [luau-lsp](https://github.com/JohnnyMorganz/luau-lsp), which gives completion, hover and warnings for misspelled fields in scripts. Scripts don't need type annotations, so this works for the `lua54` runtime too as long as the scripts stay within the common subset.
 
 `extras` depends on the host, so declare it in your own definitions file, e.g. `declare extras: { actors: { [string]: { name: string } } }`.
 

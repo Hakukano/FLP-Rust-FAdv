@@ -22,7 +22,7 @@ const DEFINITIONS: &str = include_str!("../fadv.d.luau");
 fn declared(name: &str) -> BTreeSet<String> {
     DEFINITIONS
         .lines()
-        .skip_while(|line| *line != format!("type {} = {{", name))
+        .skip_while(|line| *line != format!("export type {} = {{", name))
         .skip(1)
         .take_while(|line| *line != "}")
         .map(str::trim)
@@ -154,7 +154,7 @@ fn definitions_match_the_lua_tables() {
     let (animation_name, animation_fields) = variant(&animation);
     let background = DEFINITIONS
         .lines()
-        .find_map(|line| line.strip_prefix("type Background = "))
+        .find_map(|line| line.strip_prefix("export type Background = "))
         .unwrap()
         .split('|')
         .filter_map(|variant| variant.trim().trim_start_matches("{ ").split_once(':'))

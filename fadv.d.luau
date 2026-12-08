@@ -1,13 +1,13 @@
-type Color = { number }
+export type Color = { number }
 
-type Vec2 = {
+export type Vec2 = {
 	x: number,
 	y: number,
 }
 
-type FontStyle = "Normal" | "Italic" | "Oblique"
+export type FontStyle = "Normal" | "Italic" | "Oblique"
 
-type Font = {
+export type Font = {
 	--- Font's source, could be a file path, a name etc.
 	src: string,
 	size: number,
@@ -17,27 +17,27 @@ type Font = {
 	color: Color,
 }
 
-type RichText = {
+export type RichText = {
 	text: string,
 	font: Font,
 }
 
-type FitMode = "FillWidth" | "FillHeight" | "Stretch"
+export type FitMode = "FillWidth" | "FillHeight" | "Stretch"
 
-type BackgroundImage = {
+export type BackgroundImage = {
 	src: string,
 	fit_mode: FitMode,
 }
 
-type BackgroundAnimation = {
+export type BackgroundAnimation = {
 	src: string,
 	fit_mode: FitMode,
 	play_mode: "Once" | "Loop" | "Pendulum",
 }
 
-type Background = { Color: Color } | { Image: BackgroundImage } | { Animation: BackgroundAnimation }
+export type Background = { Color: Color } | { Image: BackgroundImage } | { Animation: BackgroundAnimation }
 
-type Frame = {
+export type Frame = {
 	top_left: string,
 	top: string,
 	top_right: string,
@@ -48,34 +48,34 @@ type Frame = {
 	left: string,
 }
 
-type TextBox = {
+export type TextBox = {
 	position: Vec2,
 	size: Vec2,
 	frame: Frame,
 	background: Background,
 }
 
-type Actor = {
+export type Actor = {
 	--- The name shown on the dialog box
 	name: RichText,
 	--- The avatar shown on the dialog box. Hidden if nil
 	avatar: string?,
 }
 
-type Portrait = {
+export type Portrait = {
 	src: string,
 	position: Vec2,
 	focused: boolean,
 }
 
-type Audio = {
+export type Audio = {
 	src: string,
 	play_mode: "Once" | "Loop",
 	--- volume * volume_modifier / 100
 	volume_modifier: number,
 }
 
-type Defaults = {
+export type Defaults = {
 	mspc: number,
 	text_box: TextBox,
 	chunk_font: Font,
@@ -83,7 +83,7 @@ type Defaults = {
 	choice_font: Font,
 }
 
-type Dialog = {
+export type Dialog = {
 	--- The next step to run, from 1. An index past the last step ends the dialog
 	next: number,
 	--- Pause for this many milliseconds
@@ -117,4 +117,3 @@ type Dialog = {
 
 declare dialog: Dialog
 declare defaults: Defaults
-declare steps: { () -> () }
